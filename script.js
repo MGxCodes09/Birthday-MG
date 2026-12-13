@@ -4,7 +4,7 @@
    The date is checked in this browser only; it is not secure authentication.
 ========================================================= */
 const CONFIG = {
-  birthday: "2005-01-10"
+  birthday: "2010-12-13"
 };
 
 const $ = (id) => document.getElementById(id);
