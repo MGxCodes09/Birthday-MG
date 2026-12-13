@@ -174,3 +174,42 @@ document.addEventListener("keydown", (event) => { if (event.key === "Escape") cl
 
 setupSparkles();
 updateDateUI();
+
+
+// Raj Birthday Song Player
+(() => {
+  const audio = document.getElementById("rajBirthdayAudio");
+  const button = document.getElementById("rajMusicBtn");
+  const icon = document.getElementById("rajMusicIcon");
+  const label = document.getElementById("rajMusicLabel");
+
+  if (!audio || !button || !icon || !label) return;
+
+  button.addEventListener("click", async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        icon.textContent = "Ⅱ";
+        label.textContent = "Pause Song";
+        button.setAttribute("aria-label", "Pause birthday song");
+        button.setAttribute("aria-pressed", "true");
+      } catch (error) {
+        label.textContent = "Tap to Retry";
+        console.error("Birthday song playback failed:", error);
+      }
+    } else {
+      audio.pause();
+      icon.textContent = "▶";
+      label.textContent = "Play Song";
+      button.setAttribute("aria-label", "Play birthday song");
+      button.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    icon.textContent = "▶";
+    label.textContent = "Play Again";
+    button.setAttribute("aria-label", "Play birthday song again");
+    button.setAttribute("aria-pressed", "false");
+  });
+})();
